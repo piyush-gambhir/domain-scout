@@ -12,7 +12,7 @@ COPY apps/cli/ ./
 ARG VERSION=0.1.0
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/domain-scout ./cmd/domain-scout
 
-FROM node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9 AS build
+FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS build
 ENV CI=1 NEXT_TELEMETRY_DISABLED=1 TURBO_TELEMETRY_DISABLED=1
 
 RUN node --input-type=module -e 'import { createHash } from "node:crypto"; import { writeFileSync } from "node:fs"; const hashes = { x64: "Db2T6CtSNO8hjG6FISkOaZ2PW/OpynoXcT+jWEh44xDgSBt68rgbjGIbzjXSKJ+vH2mkoUxaUZCcLLusBVqelw==", arm64: "55Ni6+zebnL2zdvKq23tZCEWbtPSMKeQ1MwJAwqDqS/VjD/Z6hT0BlJSTFvHKUgrWOBxnH501iTIyQgLVD+Cfw==" }; const hash = hashes[process.arch]; if (!hash) throw new Error("Unsupported pnpm build platform"); const response = await fetch(`https://registry.npmjs.org/@pnpm/exe.linux-${process.arch}/-/exe.linux-${process.arch}-12.25.1.tgz`); if (!response.ok) throw new Error("pnpm download failed"); const bytes = Buffer.from(await response.arrayBuffer()); if (createHash("sha512").update(bytes).digest("base64") !== hash) throw new Error("pnpm integrity mismatch"); writeFileSync("/tmp/pnpm.tgz", bytes);' \
@@ -38,7 +38,7 @@ RUN pnpm --filter @domain-scout/backend deploy --prod --legacy /out/backend \
  && printf "import './apps/web/server.js';\n" > /out/web/server.js \
  && printf '{ "private": true, "type": "module" }\n' > /out/web/package.json
 
-FROM node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9 AS runtime
+FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS runtime
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     DOMAIN_SCOUT_DATA_DIR=/data \
