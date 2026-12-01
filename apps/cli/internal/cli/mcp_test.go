@@ -427,13 +427,11 @@ func TestMCPConcurrentAddsShareOneNewShortlist(t *testing.T) {
 	c, ctx := mcpTestClient(t, f)
 	var wg sync.WaitGroup
 	for _, domain := range []string{"example.com", "google.com", "nic.si"} {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			if res := callMCP(t, ctx, c, "shortlist_add", map[string]any{"name": "Research", "domains": []string{domain}}); res.IsError {
 				t.Errorf("shortlist_add %s failed", domain)
 			}
-		}()
+		})
 	}
 	wg.Wait()
 	if n := len(f.requests("POST", "/api/v1/collections")); n != 1 {

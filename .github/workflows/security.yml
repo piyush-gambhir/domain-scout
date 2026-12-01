@@ -29,7 +29,7 @@ jobs:
           go-version-file: apps/cli/go.mod
           cache-dependency-path: apps/cli/go.sum
       - name: Scan application and code generator
-        run: go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./... github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./... github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen
       - name: Fuzz SSE parser
         run: go test ./internal/sse -run='^$' -fuzz='^FuzzParser$' -fuzztime=20s
       - name: Fuzz SSE round trips

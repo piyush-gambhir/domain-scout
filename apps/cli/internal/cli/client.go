@@ -164,7 +164,7 @@ func (c *apiClient) doOnce(ctx context.Context, gen *api.Client, fn callFn) (*re
 
 func (c *apiClient) doIdempotent(ctx context.Context, fn callFn) (*response, error) {
 	var lastErr error
-	for attempt := 0; attempt < 3; attempt++ {
+	for attempt := range 3 {
 		res, err := c.do(ctx, fn)
 		if err == nil {
 			return res, nil

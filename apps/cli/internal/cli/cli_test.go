@@ -101,7 +101,7 @@ func TestNDJSONOutput(t *testing.T) {
 	if n := strings.Count(r.stdout, "\n"); n != 2 {
 		t.Fatalf("want 2 preview rows, got:\n%s", r.stdout)
 	}
-	for _, l := range strings.Split(strings.TrimRight(r.stdout, "\n"), "\n") {
+	for l := range strings.SplitSeq(strings.TrimRight(r.stdout, "\n"), "\n") {
 		if decodeJSON(t, l)["contractVersion"] != "1.0.0" {
 			t.Fatalf("preview row lacks contractVersion: %s", l)
 		}
@@ -1074,7 +1074,7 @@ func TestSavedPresetIDIsReusedByScanAndPreview(t *testing.T) {
 	r := newHarness(t).api(f, "presets", "list", "-o", "ndjson")
 	expectCode(t, r, ExitOK)
 	listed := ""
-	for _, l := range strings.Split(strings.TrimRight(r.stdout, "\n"), "\n") {
+	for l := range strings.SplitSeq(strings.TrimRight(r.stdout, "\n"), "\n") {
 		if m := decodeJSON(t, l); m["builtIn"] == false {
 			listed, _ = m["id"].(string)
 		}

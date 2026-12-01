@@ -175,8 +175,7 @@ func (a *App) newCmd(use, short string, args cobra.PositionalArgs, run runFunc) 
 			if err == nil {
 				return nil
 			}
-			var e *exitError
-			if errors.As(err, &e) {
+			if e, ok := errors.AsType[*exitError](err); ok {
 				return e
 			}
 			if ctx.Err() != nil {
@@ -312,12 +311,10 @@ func urlPort(raw string) int {
 }
 
 func asSetup(err error) error {
-	var se *launcher.SetupError
-	if errors.As(err, &se) {
+	if se, ok := errors.AsType[*launcher.SetupError](err); ok {
 		return setupErr("%s", se.Msg)
 	}
-	var e *exitError
-	if errors.As(err, &e) {
+	if e, ok := errors.AsType[*exitError](err); ok {
 		return e
 	}
 	return setupErr("%v", err)

@@ -3,6 +3,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "outDir": "dist",
+    "lib": ["ES2025"],
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "declaration": false,

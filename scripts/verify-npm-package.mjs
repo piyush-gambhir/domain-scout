@@ -8,9 +8,8 @@ import { randomInt } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const repo = dirname(dirname(fileURLToPath(import.meta.url)));
+const repo = dirname(import.meta.dirname);
 const i = process.argv.indexOf('--tarballs');
 const tarballs = i > 0 ? process.argv[i + 1] : join(repo, 'release', 'npm');
 const win = process.platform === 'win32';

@@ -59,9 +59,9 @@ func (a *App) exportCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			body := api.ExportCreateInput{Format: f, Scope: scope, IncludeNotes: ptr(includeNotes)}
+			body := api.ExportCreateInput{Format: f, Scope: scope, IncludeNotes: new(includeNotes)}
 			if candidatesSet {
-				body.CandidatesOnly = ptr(candidatesOnly)
+				body.CandidatesOnly = new(candidatesOnly)
 			}
 			if len(fields) > 0 {
 				fs := make([]api.ExportField, len(fields))
@@ -183,7 +183,7 @@ func (s *snapshotFlags) body(a *App) (api.SnapshotCreateInput, error) {
 		Notes        *bool `json:"notes,omitempty"`
 		Prices       *bool `json:"prices,omitempty"`
 		Registration *bool `json:"registration,omitempty"`
-	}{Evidence: ptr(!s.noEvidence), Notes: ptr(s.includeNotes), Prices: ptr(!s.noPrices), Registration: ptr(!s.noRegistration)}
+	}{Evidence: new(!s.noEvidence), Notes: new(s.includeNotes), Prices: new(!s.noPrices), Registration: new(!s.noRegistration)}
 	return body, nil
 }
 

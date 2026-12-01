@@ -5,7 +5,6 @@ import { createRequire } from 'node:module';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 
 
@@ -17,7 +16,7 @@ import { chromium } from '@playwright/test';
 
 
 
-const webDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const webDir = path.resolve(import.meta.dirname, '..');
 const repoRoot = path.resolve(webDir, '../..');
 const backendMain = path.join(repoRoot, 'apps/backend/dist/main.js');
 const stateDir = path.join(webDir, '.e2e');

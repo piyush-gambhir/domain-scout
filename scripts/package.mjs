@@ -4,9 +4,8 @@
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const repo = dirname(dirname(fileURLToPath(import.meta.url)));
+const repo = dirname(import.meta.dirname);
 const out = join(repo, 'release');
 const version = JSON.parse(readFileSync(join(repo, 'apps/backend/package.json'), 'utf8')).version;
 const contracts = await import(join(repo, 'packages/contracts/dist/index.js'));

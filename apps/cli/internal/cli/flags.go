@@ -14,8 +14,6 @@ import (
 	"github.com/piyush-gambhir/domain-scout/cli/internal/api"
 )
 
-func ptr[T any](v T) *T { return &v }
-
 func optStr(s string) *string {
 	if s == "" {
 		return nil
@@ -67,7 +65,7 @@ func (a *App) readSource(path string) (string, error) {
 
 func splitList(text string) []string {
 	var out []string
-	for _, line := range strings.Split(text, "\n") {
+	for line := range strings.SplitSeq(text, "\n") {
 		if i := strings.Index(line, "#"); i >= 0 {
 			line = line[:i]
 		}
@@ -270,16 +268,16 @@ func (f *filterFlags) params() api.ListJobResultsParams {
 		CollectionId:  optStr(f.collection),
 	}
 	if f.resolved != "" {
-		p.Resolved = ptr(api.ListJobResultsParamsResolved(f.resolved))
+		p.Resolved = new(api.ListJobResultsParamsResolved(f.resolved))
 	}
 	if f.maxLength > 0 {
-		p.MaxLength = ptr(f.maxLength)
+		p.MaxLength = new(f.maxLength)
 	}
 	if f.sort != "" {
-		p.Sort = ptr(api.ResultSort(f.sort))
+		p.Sort = new(api.ResultSort(f.sort))
 	}
 	if f.order != "" {
-		p.Order = ptr(api.ListJobResultsParamsOrder(f.order))
+		p.Order = new(api.ListJobResultsParamsOrder(f.order))
 	}
 	return p
 }
@@ -307,20 +305,20 @@ func (f *filterFlags) filter() api.ResultFilterInput {
 		r.Confirmations = &cs
 	}
 	if f.resolved != "" {
-		r.Resolved = ptr(f.resolved == "true")
+		r.Resolved = new(f.resolved == "true")
 	}
 	if f.maxLength > 0 {
-		r.MaxLength = ptr(f.maxLength)
+		r.MaxLength = new(f.maxLength)
 	}
 	if f.collection != "" {
 		id, _ := uuid.Parse(f.collection)
 		r.CollectionId = &id
 	}
 	if f.sort != "" {
-		r.Sort = ptr(api.ResultSort(f.sort))
+		r.Sort = new(api.ResultSort(f.sort))
 	}
 	if f.order != "" {
-		r.Order = ptr(api.ResultFilterInputOrder(f.order))
+		r.Order = new(api.ResultFilterInputOrder(f.order))
 	}
 	return r
 }

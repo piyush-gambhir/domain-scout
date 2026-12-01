@@ -5,9 +5,8 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const repo = dirname(dirname(fileURLToPath(import.meta.url)));
+const repo = dirname(import.meta.dirname);
 const dataDir = process.env.DOMAIN_SCOUT_DATA_DIR ?? join(repo, '.dev-data');
 const backendPort = Number(process.env.DOMAIN_SCOUT_PORT ?? 4317);
 const webPort = Number(process.env.DOMAIN_SCOUT_WEB_PORT ?? 3000);

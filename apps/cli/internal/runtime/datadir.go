@@ -52,9 +52,10 @@ func joinFor(goos string, elems ...string) string {
 	if goos == "windows" {
 		sep = `\`
 	}
-	out := strings.TrimRight(elems[0], `/\`)
+	var out strings.Builder
+	out.WriteString(strings.TrimRight(elems[0], `/\`))
 	for _, e := range elems[1:] {
-		out += sep + e
+		out.WriteString(sep + e)
 	}
-	return out
+	return out.String()
 }

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"maps"
 	"net/http"
 	"sort"
 	"strings"
@@ -23,7 +24,7 @@ func (a *App) coverageCmd() *cobra.Command {
 				if !api.ListCoverageParamsStatus(status).Valid() {
 					return usageErr("--status must be tested, discovered or unsupported")
 				}
-				params.Status = ptr(api.ListCoverageParamsStatus(status))
+				params.Status = new(api.ListCoverageParamsStatus(status))
 			}
 			return a.list(ctx, lp, coverageView, func(cursor *string, limit *int) callFn {
 				p := params
@@ -88,14 +89,14 @@ func (a *App) providersCmd() *cobra.Command {
 		})
 	}
 	enable := patch("enable <provider>", "Enable a provider", func(*cobra.Command) api.ProviderPreferencesPatch {
-		return api.ProviderPreferencesPatch{Enabled: ptr(true)}
+		return api.ProviderPreferencesPatch{Enabled: new(true)}
 	})
 	disable := patch("disable <provider>", "Disable a provider", func(*cobra.Command) api.ProviderPreferencesPatch {
-		return api.ProviderPreferencesPatch{Enabled: ptr(false)}
+		return api.ProviderPreferencesPatch{Enabled: new(false)}
 	})
 	var unset bool
 	prefer := patch("prefer <provider>", "Mark a provider preferred (--unset clears it)", func(*cobra.Command) api.ProviderPreferencesPatch {
-		return api.ProviderPreferencesPatch{Preferred: ptr(!unset)}
+		return api.ProviderPreferencesPatch{Preferred: new(!unset)}
 	})
 	prefer.Flags().BoolVar(&unset, "unset", false, "clear the preferred mark")
 
@@ -232,9 +233,7 @@ func (a *App) credentialValues(fields []api.CredentialField, flagValues []string
 		if err != nil {
 			return nil, err
 		}
-		for k, v := range parsed {
-			values[k] = v
-		}
+		maps.Copy(values, parsed)
 	}
 	for _, kv := range flagValues {
 		k, v, ok := strings.Cut(kv, "=")
@@ -415,7 +414,7 @@ func (a *App) compareCmd() *cobra.Command {
 				if horizon < 1 || horizon > 10 {
 					return usageErr("--horizon must be between 1 and 10 years")
 				}
-				body.HorizonYears = ptr(horizon)
+				body.HorizonYears = new(horizon)
 			}
 			original := currency == "original"
 			if currency != "" && !original {

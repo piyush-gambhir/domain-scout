@@ -339,19 +339,19 @@ func (a *App) generateCmd() *cobra.Command {
 					Exclude      *[]string `json:"exclude,omitempty"`
 					MaxLength    *int      `json:"maxLength,omitempty"`
 					MinLength    *int      `json:"minLength,omitempty"`
-				}{AllowDigits: ptr(allowDigits), AllowHyphens: ptr(allowHyphens), Exclude: optSlice(exclude)}
+				}{AllowDigits: new(allowDigits), AllowHyphens: new(allowHyphens), Exclude: optSlice(exclude)}
 				if fl.Changed("min-length") {
-					body.Rules.MinLength = ptr(minLength)
+					body.Rules.MinLength = new(minLength)
 				}
 				if fl.Changed("max-length") {
-					body.Rules.MaxLength = ptr(maxLength)
+					body.Rules.MaxLength = new(maxLength)
 				}
 			}
 			if fl.Changed("limit") {
-				body.Limit = ptr(limit)
+				body.Limit = new(limit)
 			}
 			if fl.Changed("seed") {
-				body.Seed = ptr(seed)
+				body.Seed = new(seed)
 			}
 			c, err := a.api(ctx)
 			if err != nil {

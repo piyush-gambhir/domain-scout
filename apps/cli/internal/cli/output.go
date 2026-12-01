@@ -253,7 +253,7 @@ func orderedKeys(raw json.RawMessage) []string {
 
 func lookup(row map[string]any, path string) any {
 	var cur any = row
-	for _, part := range strings.Split(path, ".") {
+	for part := range strings.SplitSeq(path, ".") {
 		m, ok := cur.(map[string]any)
 		if !ok {
 			return nil
