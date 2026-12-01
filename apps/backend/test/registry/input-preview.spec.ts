@@ -212,7 +212,7 @@ describe('text, TXT and CSV parsing', () => {
   it('honors csvColumn and reports a missing column as a request error', () => {
     const csv = 'Brand;Site\nacme;acme.dev\n';
     expect(preview({ text: csv, csvColumn: 'site' }).domains).toEqual(['acme.dev']);
-    expect(() => preview({ text: csv, csvColumn: 'url' })).toThrowError(AppError);
+    expect(() => preview({ text: csv, csvColumn: 'url' })).toThrow(AppError);
   });
 
   it('reads the first column of headerless CSV and keeps empty cells as invalid rows', () => {
@@ -243,7 +243,7 @@ describe('text, TXT and CSV parsing', () => {
   });
 
   it('reports an unclosed quote instead of merging rows', () => {
-    expect(() => preview({ text: 'domain,note\nacme.com,"open\nbeta.com,ok\n', format: 'csv' })).toThrowError(/unclosed quote/);
+    expect(() => preview({ text: 'domain,note\nacme.com,"open\nbeta.com,ok\n', format: 'csv' })).toThrow(/unclosed quote/);
   });
 
   it('handles large inputs without exhausting the call stack', () => {
@@ -281,7 +281,7 @@ describe('presets', () => {
   });
 
   it('rejects an unknown preset id', () => {
-    expect(() => preview({ text: 'acme', presetId: 'nope' })).toThrowError(/Unknown extension preset/);
+    expect(() => preview({ text: 'acme', presetId: 'nope' })).toThrow(/Unknown extension preset/);
   });
 });
 

@@ -111,8 +111,7 @@ func exitForAPIError(status int, code api.ErrorCode) int {
 }
 
 func classify(err error) *exitError {
-	var e *exitError
-	if errors.As(err, &e) {
+	if e, ok := errors.AsType[*exitError](err); ok {
 		return e
 	}
 	return &exitError{code: ExitFailure, errCode: api.ErrorCodeInternal, msg: err.Error()}

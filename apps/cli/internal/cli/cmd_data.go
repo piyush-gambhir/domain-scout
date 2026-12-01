@@ -44,7 +44,7 @@ func (a *App) pricesCmd() *cobra.Command {
 				if err != nil {
 					return usageErr("--since must be an RFC 3339 timestamp such as 2026-01-01T00:00:00Z")
 				}
-				params.Since = ptr(t.UTC())
+				params.Since = new(t.UTC())
 			}
 			return a.list(ctx, lp, priceHistoryView, func(cursor *string, limit *int) callFn {
 				p := params
@@ -93,7 +93,7 @@ func (a *App) portfolioCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			body := api.PortfolioImportInput{Text: &text, Replace: ptr(replace)}
+			body := api.PortfolioImportInput{Text: &text, Replace: new(replace)}
 			return a.show(ctx, plainView, func(ctx context.Context, g *api.Client) (*http.Response, error) {
 				return g.ImportPortfolio(ctx, body)
 			})
@@ -166,7 +166,7 @@ func (a *App) dataCmd() *cobra.Command {
 				if err != nil {
 					return usageErr("--before must be an RFC 3339 timestamp")
 				}
-				body.Before = ptr(t.UTC())
+				body.Before = new(t.UTC())
 			}
 			if !yes {
 				return usageErr("data delete removes local records; re-run with --yes to confirm (the CLI never prompts)")

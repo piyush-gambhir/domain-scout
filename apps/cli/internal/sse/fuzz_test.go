@@ -52,7 +52,7 @@ func FuzzParserRoundTrip(f *testing.F) {
 		}
 		var b strings.Builder
 		b.WriteString("id: " + id + "\nevent: " + typ + "\n")
-		for _, line := range strings.Split(data, "\n") {
+		for line := range strings.SplitSeq(data, "\n") {
 			b.WriteString("data: " + line + "\n")
 		}
 		b.WriteString("\n")

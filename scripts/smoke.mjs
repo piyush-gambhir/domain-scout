@@ -6,10 +6,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { randomInt } from 'node:crypto';
 
-const repo = dirname(dirname(fileURLToPath(import.meta.url)));
+const repo = dirname(import.meta.dirname);
 const cli = join(repo, 'apps/cli/bin', process.platform === 'win32' ? 'domain-scout.exe' : 'domain-scout');
 const dataDir = mkdtempSync(join(tmpdir(), 'domain-scout-smoke-'));
 const backendPort = 4400 + randomInt(500);

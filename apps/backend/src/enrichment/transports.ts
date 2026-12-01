@@ -68,7 +68,7 @@ export class NodeDnsTransport implements DnsTransport {
     return new Promise<string[]>((resolve, reject) => {
       const onAbort = () => reject(options.signal.reason ?? new Error('aborted'));
       options.signal.addEventListener('abort', onAbort, { once: true });
-      lookup(host, { all: true, verbatim: true })
+      lookup(host, { all: true, order: 'verbatim' })
         .then((addresses) => resolve(addresses.map((a) => a.address)), reject)
         .finally(() => options.signal.removeEventListener('abort', onAbort));
     });

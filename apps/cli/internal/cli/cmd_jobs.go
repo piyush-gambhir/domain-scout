@@ -60,7 +60,7 @@ func (a *App) inputSource(args []string, f *inputFlags) (api.InputSourceInput, e
 		src.Text = &text
 	}
 	if len(names) > 0 {
-		src.Domains = ptr(append([]string{}, names...))
+		src.Domains = new(append([]string{}, names...))
 	}
 	src.Format = &format
 	src.CsvColumn = optStr(f.csvColumn)
@@ -104,7 +104,7 @@ func (a *App) scanCmd() *cobra.Command {
 				Type:    api.ScanJobRequestInputTypeRegistryScan,
 				Label:   optStr(label),
 				Input:   src,
-				Recheck: ptr(recheck),
+				Recheck: new(recheck),
 			}); err != nil {
 				return failErr("cannot encode the scan: %v", err)
 			}
@@ -157,13 +157,13 @@ func (a *App) jobsCmd() *cobra.Command {
 				if !api.JobType(jobType).Valid() {
 					return usageErr("invalid --type %q", jobType)
 				}
-				params.Type = ptr(api.JobType(jobType))
+				params.Type = new(api.JobType(jobType))
 			}
 			if jobState != "" {
 				if !api.JobState(jobState).Valid() {
 					return usageErr("invalid --state %q", jobState)
 				}
-				params.State = ptr(api.JobState(jobState))
+				params.State = new(api.JobState(jobState))
 			}
 			return a.list(ctx, lp, jobListView, func(cursor *string, limit *int) callFn {
 				p := params
@@ -266,7 +266,7 @@ func (a *App) jobsCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			body := api.RetryRequestInput{Outcomes: optSlice(outcomes), UnresolvedOnly: ptr(unresolvedOnly)}
+			body := api.RetryRequestInput{Outcomes: optSlice(outcomes), UnresolvedOnly: new(unresolvedOnly)}
 			if len(items) > 0 {
 				ids, err := parseIDs(items, "--item")
 				if err != nil {
@@ -339,8 +339,7 @@ func (a *App) eventsCmd() *cobra.Command {
 			if ctx.Err() != nil {
 				return &exitError{code: ExitInterrupted, note: true}
 			}
-			var e *exitError
-			if errors.As(err, &e) {
+			if e, ok := errors.AsType[*exitError](err); ok {
 				return e
 			}
 			if err != nil {

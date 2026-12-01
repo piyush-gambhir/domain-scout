@@ -1,0 +1,23 @@
+overlay: 1.0.0
+info:
+  title: Keep omitempty on optional nullable request fields (oapi-codegen v2.9.0 drops it, issue 2503)
+  version: 1.0.0
+actions:
+  - target: $.components.schemas.CollectionPatch.properties.notes
+    update:
+      x-omitempty: true
+  - target: $.components.schemas.ComparisonRequest.properties.currency
+    update:
+      x-omitempty: true
+  - target: $.components.schemas.ComparisonRequestInput.properties.currency
+    update:
+      x-omitempty: true
+  - target: $.components.schemas.SettingsPatch.properties.comparison.properties.currency
+    update:
+      x-omitempty: true
+  - target: $.components.schemas.SavedCriteriaCreate.properties['budget','filter','generation','input']
+    update:
+      x-omitempty: true
+  - target: $.components.schemas.SavedCriteriaCreateInput.properties['budget','filter','generation','input']
+    update:
+      x-omitempty: true

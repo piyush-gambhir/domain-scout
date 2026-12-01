@@ -7,9 +7,8 @@
 import { execFileSync } from 'node:child_process';
 import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const repo = dirname(dirname(fileURLToPath(import.meta.url)));
+const repo = dirname(import.meta.dirname);
 const out = join(repo, 'release', 'npm');
 const version = JSON.parse(readFileSync(join(repo, 'apps/backend/package.json'), 'utf8')).version;
 const NODE_RANGE = '>=24.11';

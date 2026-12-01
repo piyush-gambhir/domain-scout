@@ -195,7 +195,7 @@ func TestStreamResetRefetchesAndMovesCursor(t *testing.T) {
 
 func TestStreamHeartbeatsKeepConnectionAlive(t *testing.T) {
 	srv := newSSEServer(t, func(w http.ResponseWriter, flush func(), hold func(time.Duration)) {
-		for i := 0; i < 6; i++ {
+		for i := range 6 {
 			if i%2 == 0 {
 				fmt.Fprintf(w, "id: %d\nevent: heartbeat\ndata: {}\n\n", i+1)
 			} else {

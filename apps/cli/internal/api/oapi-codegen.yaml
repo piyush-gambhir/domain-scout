@@ -7,3 +7,5 @@ generate:
   client: true
 output-options:
   skip-prune: true
+  overlay:
+    path: oapi-codegen-overlay.yaml

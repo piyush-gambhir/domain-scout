@@ -40,12 +40,12 @@ func (a *App) watchesCmd() *cobra.Command {
 			body := api.WatchCreateInput{
 				Name:                 name,
 				Domains:              ds,
-				IncludeRegistry:      ptr(!noRegistry),
-				IncludeCatalogPrices: ptr(catalogPrices),
+				IncludeRegistry:      new(!noRegistry),
+				IncludeCatalogPrices: new(catalogPrices),
 				ProviderIds:          providerIDs(providers),
 			}
 			if cmd.Flags().Changed("interval") {
-				body.IntervalMinutes = ptr(interval)
+				body.IntervalMinutes = new(interval)
 			}
 			return a.show(ctx, watchView, func(ctx context.Context, g *api.Client) (*http.Response, error) {
 				return g.CreateWatch(ctx, body)
@@ -185,7 +185,7 @@ func (a *App) noticesCmd() *cobra.Command {
 		func(ctx context.Context, cmd *cobra.Command, args []string) error {
 			params := api.ListNoticesParams{WatchId: optStr(watchID)}
 			if unread {
-				params.Unread = ptr(api.ListNoticesParamsUnreadTrue)
+				params.Unread = new(api.ListNoticesParamsUnreadTrue)
 			}
 			return a.list(ctx, lp, noticeView, func(cursor *string, limit *int) callFn {
 				p := params
@@ -216,7 +216,7 @@ func (a *App) noticesCmd() *cobra.Command {
 				body.WatchId = &id
 			}
 			if all {
-				body.All = ptr(true)
+				body.All = new(true)
 			} else {
 				ids, err := parseIDs(args, "notice id")
 				if err != nil {

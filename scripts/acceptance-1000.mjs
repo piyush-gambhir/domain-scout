@@ -10,10 +10,9 @@ import { createServer } from 'node:http';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { randomInt } from 'node:crypto';
 
-const repo = dirname(dirname(fileURLToPath(import.meta.url)));
+const repo = dirname(import.meta.dirname);
 const cli = join(repo, 'apps/cli/bin', process.platform === 'win32' ? 'domain-scout.exe' : 'domain-scout');
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
