@@ -16,9 +16,9 @@
   },
   "dependencies": {
     "@domain-scout/contracts": "workspace:*",
-    "@nestjs/common": "^12.7.3",
-    "@nestjs/core": "^12.7.3",
-    "@nestjs/platform-express": "^12.7.3",
+    "@nestjs/common": "^12.7.6",
+    "@nestjs/core": "^12.7.6",
+    "@nestjs/platform-express": "^12.7.6",
     "decimal.js": "^10.6.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
@@ -26,7 +26,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@nestjs/testing": "^12.7.3",
+    "@nestjs/testing": "^12.7.6",
     "@swc/core": "^1.16.32",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
